@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Welcome, {{ session['user'] }}</h2>
+
+<div class="card">
+    <h3>Total Records</h3>
+    <p class="counter" data-target="{{ sales|length }}">{{ sales|length }}</p>
+</div>
+
+<div class="card">
+    <h3>Sales Trend</h3>
+    <canvas id="salesChart"></canvas>
+</div>
+
+{% if role == "Admin" %}
+<div class="card">
+    <a href="/upload"><button>Upload CSV</button></a>
+</div>
+{% endif %}
+
+<script>
+    var months = {{ months | tojson | safe }};
+    var sales = {{ sales | tojson | safe }};
+
+    if (months.length > 0) {
+        new Chart(document.getElementById('salesChart'), {
+            type: 'line',
+            data: {
+                labels: months,
+                datasets: [{
+                    label: 'Sales',
+                    data: sales,
+                    borderColor: '#2563eb',
+                    fill: true
+                }]
+            }
+        });
+    }
+</script>
+
+{% endblock %}
